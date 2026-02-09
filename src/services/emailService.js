@@ -10,6 +10,7 @@ const transporter = nodemailer.createTransport({
   }
 });
 
+// Reuse your existing sendOTP
 const sendOTP = async (email, otp) => {
   await transporter.sendMail({
     from: process.env.EMAIL_FROM,
@@ -19,4 +20,14 @@ const sendOTP = async (email, otp) => {
   });
 };
 
-module.exports = { sendOTP };
+// NEW: Generic Leave Notification
+const sendLeaveNotification = async (to, subject, message) => {
+  await transporter.sendMail({
+    from: process.env.EMAIL_FROM,
+    to: to,
+    subject: subject,
+    text: message
+  });
+};
+
+module.exports = { sendOTP, sendLeaveNotification };

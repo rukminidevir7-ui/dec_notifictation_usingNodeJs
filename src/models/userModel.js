@@ -84,8 +84,17 @@ const updateIsActive = async (id, isActive) => {
   );
 };
 
+const findById = async (id) => {
+  const result = await db.query(
+    'SELECT * FROM users WHERE id = $1',
+    [id]
+  );
+  return result.rows[0];
+};
+
 module.exports = {
   findByEmail,
+  findById,
   updateLoginFailure,
   resetLoginState,
   updatePassword,
